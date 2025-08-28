@@ -1,0 +1,29 @@
+﻿@model Project_1.Models.Expense
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Category</label>
+        @Html.DropDownListFor(m => m.ExpenseCategoryID, new SelectList(ViewBag.Categories, "ExpenseCategoryID", "ExpenseCategoryName"), "Select Category", new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        <label>Amount</label>
+        @Html.TextBoxFor(m => m.ExpenseAmount, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        <label>Payment Method</label>
+        @Html.TextBoxFor(m => m.PaymentMethod, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        <label>Date</label>
+        @Html.TextBoxFor(m => m.ExpenseDt, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+    <div class="form-group">
+        <label>Notes</label>
+        @Html.TextBoxFor(m => m.Notes, new { @class = "form-control" })
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Save</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary mt-2">Back</a>
+}

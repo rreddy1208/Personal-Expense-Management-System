@@ -1,0 +1,98 @@
+﻿@model Project_1.Models.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+}
+
+<!-- Page Styles -->
+<style>
+    body {
+        background: linear-gradient(to right, #a8edea, #fed6e3); /* soft teal to pink gradient */
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .login-card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        width: 100%;
+        max-width: 400px;
+    }
+
+        .login-card h2 {
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .btn-primary {
+        border-radius: 8px;
+        font-weight: 500;
+        width: 100%;
+    }
+
+    .btn-secondary {
+        border-radius: 8px;
+        font-weight: 500;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .form-control {
+        width: 100%; /* full width of the container */
+        max-width: 400px; /* limit max width */
+        border-radius: 8px;
+        padding: 10px;
+        display: block;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Login</h2>
+
+        @if (ViewBag.LoginError != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.LoginError
+            </div>
+        }
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Email -->
+            <div class="form-group mb-3">
+                <label>Email</label>
+                @Html.TextBoxFor(m => m.EmailID, new { @class = "form-control", placeholder = "Enter your email" })
+                @Html.ValidationMessageFor(m => m.EmailID, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Password -->
+            <div class="form-group mb-3">
+                <label>Password</label>
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter your password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-primary">Login</button>
+            <a href="@Url.Action("Register", "Account")" class="btn btn-secondary">Register</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,116 @@
+﻿@model Project_1.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+<!-- Page Styles -->
+<style>
+    body {
+        background: linear-gradient(to right, #a8edea, #fed6e3); /* soft teal to pink gradient */
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+    }
+
+    .register-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .register-card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        width: 100%;
+        max-width: 500px;
+    }
+
+        .register-card h2 {
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .btn-primary {
+        border-radius: 8px;
+        font-weight: 500;
+        width: 100%;
+    }
+
+    .btn-secondary {
+        border-radius: 8px;
+        font-weight: 500;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .form-control {
+        width: 100%; /* full width of the container */
+        max-width: 400px; /* limit max width */
+        border-radius: 8px;
+        padding: 10px;
+        display: block;
+    }
+</style>
+
+<div class="register-container">
+    <div class="register-card">
+        <h2>Register</h2>
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Email -->
+            <div class="form-group mb-3">
+                <label>Email</label>
+                @Html.TextBoxFor(m => m.EmailID, new { @class = "form-control", placeholder = "Enter your email" })
+                @Html.ValidationMessageFor(m => m.EmailID, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Password -->
+            <div class="form-group mb-3">
+                <label>Password</label>
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter your password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- First Name -->
+            <div class="form-group mb-3">
+                <label>First Name</label>
+                @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", placeholder = "Enter your first name" })
+                @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group mb-3">
+                <label>Last Name</label>
+                @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", placeholder = "Enter your last name" })
+            </div>
+
+            <!-- Mobile -->
+            <div class="form-group mb-3">
+                <label>Mobile No</label>
+                @Html.TextBoxFor(m => m.MobileNo, new { @class = "form-control", placeholder = "Enter your mobile number" })
+            </div>
+
+            <!-- Address -->
+            <div class="form-group mb-3">
+                <label>Address</label>
+                @Html.TextBoxFor(m => m.MemberAddress, new { @class = "form-control", placeholder = "Enter your address" })
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-primary">Register</button>
+            <a href="@Url.Action("Login", "Account")" class="btn btn-secondary">Back to Login</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,30 @@
+﻿@model Project_1.Models.Budget
+
+@{
+    ViewBag.Title = "Add Budget";
+}
+
+<h2>Add Budget</h2>
+
+@using (Html.BeginForm("Create", "Budget", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.StartDt)
+        @Html.TextBoxFor(m => m.StartDt, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.EndDt)
+        @Html.TextBoxFor(m => m.EndDt, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.LimitAmt)
+        @Html.TextBoxFor(m => m.LimitAmt, new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+}

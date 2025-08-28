@@ -1,0 +1,46 @@
+﻿@model Project_1.Models.Income
+
+@{
+    ViewBag.Title = "Add Income";
+}
+
+<h2>Add Income</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.IncomeCategoryID, "Category")
+        @Html.DropDownListFor(model => model.IncomeCategoryID,
+            (IEnumerable<SelectListItem>)ViewBag.IncomeCategoryID, "-- Select Category --", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.IncomeCategoryID)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.IncomeAmount)
+        @Html.TextBoxFor(model => model.IncomeAmount, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.IncomeAmount)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AmtReceivedDt, "Received Date")
+        @Html.TextBoxFor(model => model.AmtReceivedDt, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(model => model.AmtReceivedDt)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.IncomeSource)
+        @Html.TextBoxFor(model => model.IncomeSource, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.IncomeSource)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Notes)
+        @Html.TextAreaFor(model => model.Notes, new { @class = "form-control", rows = 3 })
+        @Html.ValidationMessageFor(model => model.Notes)
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+}

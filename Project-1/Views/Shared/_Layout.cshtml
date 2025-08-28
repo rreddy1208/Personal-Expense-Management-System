@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        /* Navbar brand */
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f8f9fa !important; /* reverted to original white */
+            transition: transform 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                transform: scale(1.05);
+            }
+
+        /* Navbar links */
+        .nav-link {
+            font-weight: 500;
+            color: #f8f9fa !important;
+            margin-right: 15px;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+            .nav-link:hover {
+                color: #ffc107 !important; /* highlight color on hover */
+                transform: scale(1.05);
+            }
+
+            /* Logout link */
+            .nav-link.logout {
+                color: #ff4d4d !important; /* red for logout */
+                font-weight: 600;
+            }
+
+                .nav-link.logout:hover {
+                    color: #ff1a1a !important;
+                    transform: scale(1.05);
+                }
+
+        /* Active link style */
+        .nav-item .active {
+            color: #ffc107 !important;
+            font-weight: 600;
+        }
+
+        /* Navbar shadow */
+        .navbar {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Toggler button */
+        .navbar-toggler {
+            border: 1px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("💰Personal Expense Management", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item me-3">
+                        @Html.ActionLink("Dashboard", "Index", "Dashboard", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item me-3">
+                        @Html.ActionLink("Expenses", "Index", "Expense", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item me-3">
+                        @Html.ActionLink("Income", "Index", "Income", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item me-3">
+                        @Html.ActionLink("Budget", "Index", "Budget", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item me-3">
+                        @Html.ActionLink("Logout", "Logout", "Account", null, new { @class = "nav-link logout" })
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
